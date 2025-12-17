@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Exam</title>
+</head>
+<body>
+<h2>Python Online Exam</h2>
+
+<form method="post" action="/submit">
+
+    {% for q in questions %}
+        <p><b>{{ loop.index }}. {{ q[1] }}</b></p>
+
+        <input type="radio" name="{{ q[0] }}" value="{{ q[2] }}" required>
+        {{ q[2] }}<br>
+
+        <input type="radio" name="{{ q[0] }}" value="{{ q[3] }}">
+        {{ q[3] }}<br><br>
+    {% endfor %}
+
+    <button type="submit">Submit Exam</button>
+</form>
+
+</body>
+</html>
